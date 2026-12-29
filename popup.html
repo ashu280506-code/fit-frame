@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FitFrame</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="unavailable" class="notice" hidden>
+    <b>Nothing to change here</b>
+    Open a website with a video, then click the icon again.
+  </div>
+
+  <main id="main" hidden>
+    <h1>FitFrame</h1>
+    <div class="stage">
+      <div id="player" class="player"><div id="picture" class="picture">
+        <svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="160" height="90" fill="#2f5d73"/>
+          <circle cx="116" cy="32" r="13" fill="#ffd9a8"/>
+          <path d="M0 90V66L34 38l26 24 22-16 40 30 18-10 20 14v10z" fill="#1c3b4b"/>
+          <path d="M0 90V78l42-12 48 14 34-8 36 10v8z" fill="#122833"/>
+        </svg>
+      </div></div>
+    </div>
+    <div class="now">
+      <b id="current">Original</b>
+      <span id="note" role="status"></span>
+    </div>
+
+    <div class="grid g3" id="quick"></div>
+
+    <section>
+      <div class="tabs" role="group" aria-label="How to reach the ratio">
+        <button id="tabStretch">Stretch</button>
+        <button id="tabCrop">Crop</button>
+      </div>
+      <div class="grid g4" id="ratios"></div>
+      <form id="custom" class="row">
+        <input id="customRatio" placeholder="Other, e.g. 17:9 or 2.2" aria-label="Custom ratio" autocomplete="off">
+        <button>Apply</button>
+      </form>
+      <div id="customErr" class="err" role="alert"></div>
+    </section>
+
+    <section>
+      <div class="head"><h2>Speed</h2><output id="speedVal"></output></div>
+      <div class="row">
+        <button id="slower" class="step" aria-label="Slower">−</button>
+        <input type="range" id="speed" min="0.1" max="4" step="0.1" aria-label="Playback speed">
+        <button id="faster" class="step" aria-label="Faster">+</button>
+      </div>
+      <div class="grid g8" id="speeds"></div>
+    </section>
+
+    <details>
+      <summary>Fine-tune</summary>
+      <label class="slider"><span>Zoom</span><input type="range" id="zoom" min="50" max="300"><output id="zoomVal"></output></label>
+      <label class="slider"><span>Width</span><input type="range" id="sx" min="50" max="200"><output id="sxVal"></output></label>
+      <label class="slider"><span>Height</span><input type="range" id="sy" min="50" max="200"><output id="syVal"></output></label>
+    </details>
+
+    <details>
+      <summary>Keyboard shortcuts</summary>
+      <ul id="keys" class="keys"></ul>
+      <button id="shortcuts" class="link">Change shortcuts</button>
+    </details>
+
+    <footer>
+      <span id="site"></span>
+      <button id="resetAll" class="link">Reset this site</button>
+    </footer>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
